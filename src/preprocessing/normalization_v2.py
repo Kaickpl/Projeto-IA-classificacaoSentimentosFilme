@@ -25,21 +25,6 @@ def normalize_text(text: str) -> str:
     if not isinstance(text, str):
         return ""
 
-    # 1. Decodifica entidades HTML (&amp;, &quot;, etc.)
-    text = unescape(text)
-
-    # 2. Normaliza caracteres Unicode (aspas elegantes, travessões, acentos)
-    text = unicodedata.normalize("NFKC", text)
-
-    # 3. Substitui tags HTML por um espaço para não grudar palavras
-    text = re.sub(r"<[^>]+>", " ", text)
-
-    # 4. Mantém maiúsculas (linha text.lower() removida)
-    # 5. Mantém pontuações (!, ?, etc.)
-
-    # 6. Limpa múltiplos espaços e quebras de linha
-    text = re.sub(r"\s+", " ", text)
-
     return text.strip()
 
 
