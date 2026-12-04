@@ -16,7 +16,7 @@ if str(SRC_DIR) not in sys.path:
 
 from data.split import split_data  # noqa: E402
 
-INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "IMDB_menor_embeddings_v2.csv"
+INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "IMDB_5k_embeddings_v2.csv"
 COLUNA_ROTULO = "sentiment"
 
 GRADE = {
