@@ -28,7 +28,7 @@ if str(SRC_DIR) not in sys.path:
 from data.split import split_data  # noqa: E402
 
 # ---------------------------------------------------------------- Caminhos
-INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "IMDB_menor_embeddings_v2.csv"
+INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "IMDB_5k_embeddings_v2.csv"
 METRICS = PROJECT_ROOT / "results" / "metrics" / "knn"
 FIGURES = PROJECT_ROOT / "results" / "figures" / "knn"
 MODELO_PATH = PROJECT_ROOT / "src" / "models" / "knn_v3.joblib"

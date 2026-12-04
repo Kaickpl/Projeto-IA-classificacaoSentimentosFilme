@@ -1,4 +1,8 @@
-"""Embedding das avaliações com a nova normalização v2 (coluna ``review``)."""
+"""Generate embeddings for the v2 IMDb pipeline.
+
+The pipeline embeds 5,000 raw IMDb reviews with a sentiment-tuned DistilBERT
+checkpoint. Inputs are truncated to 256 tokens; encoding runs in batches of 32.
+"""
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -9,31 +13,38 @@ INPUT_FILE = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "IMDB_Dataset_menor_encoded_v2.csv"
+    / "IMDB_Dataset_5k_encoded_v2.csv"
 )
 
 OUTPUT_FILE = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "IMDB_menor_embeddings_v2.npy"
+    / "IMDB_5k_embeddings_v2.npy"
 )
 
 CSV_OUTPUT_FILE = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "IMDB_menor_embeddings_v2.csv"
+    / "IMDB_5k_embeddings_v2.csv"
 )
 
-MODEL_NAME = "all-MiniLM-L6-v2"
-EMBEDDING_DIM = 384
-BATCH_SIZE = 64
+MODEL_NAME = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+EMBEDDING_DIM = 768
+BATCH_SIZE = 32
+MAX_SEQ_LENGTH = 256
 
 
 def load_model(model_name: str = MODEL_NAME):
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(model_name)
+
+    # SentenceTransformer adds mean pooling when the Hub model has no
+    # Sentence Transformers modules. The checkpoint was fine-tuned for
+    # English sentiment and is licensed under Apache 2.0.
+    model = SentenceTransformer(model_name)
+    model.max_seq_length = MAX_SEQ_LENGTH
+    return model
 
 
 def check_reviews(df: pd.DataFrame) -> None:
@@ -127,7 +138,7 @@ if __name__ == "__main__":
             csv_output_file=CSV_OUTPUT_FILE,
         )
 
-        print("Embedding v2 concluído.")
+        print("Embeddings v2 concluídos.")
         print(f"Arquivo NPY salvo em: {OUTPUT_FILE}")
         print(f"Tabela CSV salva em: {CSV_OUTPUT_FILE}")
         print(f"Formato da matriz: {embeddings.shape}")
