@@ -7,14 +7,14 @@ INPUT_FILE = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "IMDB_Dataset_menor_normalizado_v2.csv"
+    / "IMDB_Dataset_5k.csv"
 )
 
 OUTPUT_FILE = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "IMDB_Dataset_menor_encoded_v2.csv"
+    / "IMDB_Dataset_5k_encoded_v2.csv"
 )
 
 

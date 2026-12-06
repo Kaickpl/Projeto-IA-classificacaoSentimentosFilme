@@ -36,6 +36,37 @@ review: Texto da avaliação escrita pelo usuário.
 
 sentimento:	Rótulo da classe: positivo ou negativo
 
+## Fluxo de dados v2
+
+O fluxo ativo utiliza 5 mil avaliações, selecionadas de forma estratificada e
+reproduzível a partir do arquivo original `data/raw/IMDB_Dataset.csv`. Os textos
+seguem diretamente para a geração de embeddings; não há etapa de normalização.
+
+Execute os passos abaixo a partir da raiz do repositório:
+
+```bash
+python -m src.data.prepare_dataset
+python -m src.preprocessing.encoding_v2
+python -m src.preprocessing.embedding_v2
+```
+
+Os arquivos gerados ficam em `data/processed/`, que é ignorado pelo Git.
+Os quatro modelos ativos (`logistic_regression_v2`, `knn_v2`,
+`decision_tree_v2` e `mlp_v2`) consomem `IMDB_5k_embeddings_v2.csv`.
+
+O extrator de características padrão é
+[`distilbert/distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english),
+um checkpoint DistilBERT ajustado para análise de sentimento em inglês e
+distribuído sob licença Apache 2.0. O fluxo usa suas representações de texto
+como embeddings e preserva os rótulos IMDb como alvo dos classificadores.
+
+
+### Regressão Logística v3 (algoritmo genético e SHAP)
+
+A v3 complementa a v2 sem substituí-la. O notebook `notebooks/04_regressao_logistica_v3.ipynb` compara GridSearchCV com um algoritmo genético para selecionar `C` e `class_weight`, usando F1 macro em validação cruzada estratificada no treino. Depois escolhe a configuração pelos resultados de CV, treina com treino + validação e avalia uma vez no teste. O SHAP LinearExplainer explica as dimensões dos embeddings; elas são coordenadas latentes, não termos textuais.
+
+Execute após gerar os embeddings v2, a partir da raiz do projeto ou abrindo o notebook em `notebooks/`. Dependências: `pip install -r requirements.txt`.
+
 ## Estrutura do repositório
 
 ```text

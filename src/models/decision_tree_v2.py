@@ -17,8 +17,8 @@ if str(SRC_DIR) not in sys.path:
 
 from data.split import split_data  # noqa: E402
 
-# Utiliza os embeddings gerados pela nova normalização v2
-INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "IMDB_menor_embeddings_v2.csv"
+# Utiliza embeddings v2 gerados diretamente dos textos das avaliações.
+INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "IMDB_5k_embeddings_v2.csv"
 COLUNA_ROTULO = "sentiment"
 RANDOM_STATE = 42
 

@@ -26,7 +26,7 @@ INPUT_FILE = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "IMDB_menor_embeddings_v2.csv"
+    / "IMDB_5k_embeddings_v2.csv"
 )
 
 RANDOM_STATE = 42
@@ -105,7 +105,7 @@ def evaluate_model(model, X_test, y_test):
 if __name__ == "__main__":
     df = load_data(INPUT_FILE)
 
-    print("=== REGRESSÃO LOGÍSTICA (NORMALIZAÇÃO V2) ===")
+    print("=== REGRESSÃO LOGÍSTICA (EMBEDDINGS V2) ===")
     print("Formato do dataset:", df.shape)
 
     X, y = prepare_data(df)
