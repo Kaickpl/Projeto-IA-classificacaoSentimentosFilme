@@ -60,6 +60,13 @@ um checkpoint DistilBERT ajustado para análise de sentimento em inglês e
 distribuído sob licença Apache 2.0. O fluxo usa suas representações de texto
 como embeddings e preserva os rótulos IMDb como alvo dos classificadores.
 
+
+### Regressão Logística v3 (algoritmo genético e SHAP)
+
+A v3 complementa a v2 sem substituí-la. O notebook `notebooks/04_regressao_logistica_v3.ipynb` compara GridSearchCV com um algoritmo genético para selecionar `C` e `class_weight`, usando F1 macro em validação cruzada estratificada no treino. Depois escolhe a configuração pelos resultados de CV, treina com treino + validação e avalia uma vez no teste. O SHAP LinearExplainer explica as dimensões dos embeddings; elas são coordenadas latentes, não termos textuais.
+
+Execute após gerar os embeddings v2, a partir da raiz do projeto ou abrindo o notebook em `notebooks/`. Dependências: `pip install -r requirements.txt`.
+
 ## Estrutura do repositório
 
 ```text
